@@ -1,0 +1,16 @@
+import 'package:equatable/equatable.dart';
+
+sealed class HomeEvent extends Equatable {
+  const HomeEvent();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class LoadHomeData extends HomeEvent {
+  const LoadHomeData();
+}
+
+class ToggleBalanceVisibility extends HomeEvent {
+  const ToggleBalanceVisibility();
+}

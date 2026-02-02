@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "707595702946",
+    "project_id": "financeapp-24",
+    "storage_bucket": "financeapp-24.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:707595702946:android:a91cb9a0384d1dc0c17dfb",
+        "android_client_info": {
+          "package_name": "com.example.finance_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "707595702946-9p1pocmlsibfa2ct440cppngsui11b58.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.finance_app",
+            "certificate_hash": "7d2b9552912b5ff36a1764cd53b84cd6899bd4e5"
+          }
+        },
+        {
+          "client_id": "707595702946-mfgsvjk34md2ke1e36qfpvlsgte27o4i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.finance_app",
+            "certificate_hash": "fe5e71b3477a65993053a65eba11e1757b851a28"
+          }
+        },
+        {
+          "client_id": "707595702946-bpu2ba3vbpptim0e00pidrffj1b3ps67.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsrESNrTQkuh5em7F7OGc1CGQz_XmT2LA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "707595702946-bpu2ba3vbpptim0e00pidrffj1b3ps67.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
