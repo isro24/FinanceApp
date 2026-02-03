@@ -34,6 +34,14 @@ class TransactionRepositoryImpl implements TransactionRepository {
   }
 
   @override
+  Future<List<TransactionEntity>> getTransactionsListByDebtId(
+    int debtId,
+  ) async {
+    final result = await localDataSource.getTransactionsListByDebtId(debtId);
+    return result.map((m) => m.toEntity()).toList();
+  }
+
+  @override
   Future<void> addTransaction(TransactionEntity transaction) async {
     await localDataSource.addTransaction(transaction.toModel());
     _controller.add(TransactionCreated(transaction));

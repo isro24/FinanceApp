@@ -13,26 +13,7 @@ class GetDebtsUseCase {
     String query = '',
     String sortOption = 'newest',
     String filterStatus = 'all',
-  }) async {
-    final debts = await _getDebts(
-      query: query,
-      sortOption: sortOption,
-      filterStatus: filterStatus,
-    );
-
-    final summary = _getDebtSummary(debts);
-
-    return DebtListOutput(
-      debts: debts,
-      totalDebt: (summary['totalDebt'] ?? 0).toDouble(),
-      totalCredit: (summary['totalCredit'] ?? 0).toDouble(),
-    );
-  }
-
-  Future<List<DebtEntity>> _getDebts({
-    String query = '',
-    String sortOption = 'newest',
-    String filterStatus = 'all',
+    String filterType = 'all',
   }) async {
     final allDebts = await _repository.getDebts();
 
@@ -54,6 +35,14 @@ class GetDebtsUseCase {
           .toList();
     }
 
+    final summary = _getDebtSummary(filtered);
+
+    if (filterType == 'debt') {
+      filtered = filtered.where((d) => d.type == DebtType.debt).toList();
+    } else if (filterType == 'receivable' || filterType == 'credit') {
+      filtered = filtered.where((d) => d.type == DebtType.credit).toList();
+    }
+
     switch (sortOption) {
       case 'oldest':
         filtered.sort((a, b) => a.createdAt.compareTo(b.createdAt));
@@ -70,7 +59,11 @@ class GetDebtsUseCase {
         break;
     }
 
-    return filtered;
+    return DebtListOutput(
+      debts: filtered,
+      totalDebt: (summary['totalDebt'] ?? 0).toDouble(),
+      totalCredit: (summary['totalCredit'] ?? 0).toDouble(),
+    );
   }
 
   Map<String, double> _getDebtSummary(List<DebtEntity> debts) {

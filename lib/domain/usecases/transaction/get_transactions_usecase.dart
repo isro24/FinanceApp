@@ -35,6 +35,9 @@ class GetTransactionsUseCase {
     final walletsMap = {for (var w in wallets) w.id: w};
 
     var filtered = all;
+
+    filtered = filtered.where((t) => t.debtId == null).toList();
+
     if (query.isNotEmpty) {
       final q = query.toLowerCase();
       filtered = filtered

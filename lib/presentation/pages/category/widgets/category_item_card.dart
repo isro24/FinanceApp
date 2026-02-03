@@ -32,7 +32,7 @@ class CategoryItemCard extends StatelessWidget {
         border: Border.all(color: AppColors.divider.withAlpha(20), width: 1),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withAlpha(10),
+            color: AppColors.black.withAlpha(10),
             blurRadius: 15,
             offset: const Offset(0, 5),
           ),
@@ -48,7 +48,7 @@ class CategoryItemCard extends StatelessWidget {
             ),
             child: const Icon(
               Icons.category_rounded,
-              color: Colors.white,
+              color: AppColors.white,
               size: 20,
             ),
           ),
@@ -79,7 +79,7 @@ class CategoryItemCard extends StatelessWidget {
 
           if (onEdit == null) ...[
             Material(
-              color: Colors.transparent,
+              color: AppColors.transparent,
               child: InkWell(
                 onTap: onLockTap,
                 borderRadius: BorderRadius.circular(10),
@@ -101,7 +101,7 @@ class CategoryItemCard extends StatelessWidget {
           if (onEdit != null) ...[
             const SizedBox(width: 8),
             Material(
-              color: Colors.transparent,
+              color: AppColors.transparent,
               child: InkWell(
                 onTap: onEdit,
                 borderRadius: BorderRadius.circular(10),
@@ -113,7 +113,7 @@ class CategoryItemCard extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.edit_rounded,
-                    color: Colors.white,
+                    color: AppColors.white,
                     size: 18,
                   ),
                 ),
@@ -123,7 +123,7 @@ class CategoryItemCard extends StatelessWidget {
           if (onDelete != null) ...[
             const SizedBox(width: 8),
             Material(
-              color: Colors.transparent,
+              color: AppColors.transparent,
               child: InkWell(
                 onTap: onDelete,
                 borderRadius: BorderRadius.circular(10),
@@ -135,7 +135,7 @@ class CategoryItemCard extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.delete_outline_rounded,
-                    color: Colors.white,
+                    color: AppColors.white,
                     size: 18,
                   ),
                 ),

@@ -11,8 +11,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class DebtListSection extends StatelessWidget {
   final List<DebtEntity> debts;
   final Function(DebtEntity) onTap;
+  final Function(DebtEntity) onEdit;
 
-  const DebtListSection({super.key, required this.debts, required this.onTap});
+  const DebtListSection({
+    super.key,
+    required this.debts,
+    required this.onTap,
+    required this.onEdit,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +77,8 @@ class DebtListSection extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: DebtItemCard(
                   debt: debt,
-                  onEdit: () => onTap(debt),
+                  onTap: () => onTap(debt),
+                  onEdit: () => onEdit(debt),
                   onDoubleTap: () {
                     final newStatus = !debt.isPaid;
 

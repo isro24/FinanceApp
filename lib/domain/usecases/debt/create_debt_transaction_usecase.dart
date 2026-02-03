@@ -44,7 +44,6 @@ class CreateDebtTransactionUseCase {
     );
 
     await _transactionRepository.addTransaction(transaction);
-    await _updateWalletBalance(walletId, amount, type);
   }
 
   Future<int> _ensureWalletExists() async {
@@ -96,21 +95,6 @@ class CreateDebtTransactionUseCase {
                 c.type == targetCategoryType,
           )
           .id;
-    }
-  }
-
-  Future<void> _updateWalletBalance(
-    int walletId,
-    int amount,
-    TransactionType type,
-  ) async {
-    final wallet = await _walletRepository.getWalletById(walletId);
-    if (wallet != null) {
-      final amountChange = type == TransactionType.income ? amount : -amount;
-      final updatedWallet = wallet.copyWith(
-        balance: wallet.balance + amountChange,
-      );
-      await _walletRepository.updateWallet(updatedWallet);
     }
   }
 }

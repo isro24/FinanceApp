@@ -1,4 +1,5 @@
 import 'package:finance_app/core/notifier/theme_notifier.dart';
+import 'package:finance_app/core/theme/app_colors.dart';
 import 'package:finance_app/data/datasources/local/notification_local_datasource.dart';
 import 'package:finance_app/core/router/router_config.dart';
 import 'package:finance_app/core/theme/app_theme.dart';
@@ -34,8 +35,8 @@ Future<void> _initPlatform() async {
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      systemNavigationBarColor: Colors.transparent,
+      statusBarColor: AppColors.transparent,
+      systemNavigationBarColor: AppColors.transparent,
       systemNavigationBarIconBrightness: Brightness.dark,
       statusBarIconBrightness: Brightness.dark,
     ),

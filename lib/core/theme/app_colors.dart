@@ -63,12 +63,23 @@ class AppColors {
   static const budgetGradientStart = Color(0xFF9C27B0);
   static const budgetGradientEnd = Color(0xFF7B1FA2);
   static const successText = Color(0xFF2E7D32);
+  static const splashDarkStart = Color(0xFF0F172A);
+  static const splashDarkEnd = Color(0xFF1E293B);
+  static const splashLightStart = Color(0xFF1E40AF);
+  static const splashLightEnd = Color(0xFF3B82F6);
 
   // Common
   static const white = Colors.white;
   static const white70 = Colors.white70;
+  static const white10 = Colors.white10;
+  static const white12 = Colors.white12;
   static const black = Colors.black;
+  static const black87 = Colors.black87;
+  static const black12 = Colors.black12;
   static const transparent = Colors.transparent;
+  static const grey = Colors.grey;
+  static final lightGrey = Colors.grey.shade200;
+  static final inactiveText = Colors.grey.shade600;
 
   // Shadows
   static Color shadow(BuildContext context) {

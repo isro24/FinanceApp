@@ -8,7 +8,7 @@ import 'package:finance_app/presentation/pages/debt/form/bloc/debt_form_state.da
 import 'package:finance_app/presentation/pages/debt/form/sections/debt_amount_section.dart';
 import 'package:finance_app/presentation/pages/debt/form/sections/debt_detail_section.dart';
 import 'package:finance_app/presentation/pages/debt/form/sections/debt_general_section.dart';
-import 'package:finance_app/presentation/widgets/shared/delete_confirm_dialog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -71,19 +71,6 @@ class _DebtFormPageState extends State<DebtFormPage> {
     context.read<DebtFormBloc>().add(SaveDebt(debt));
   }
 
-  Future<void> _showDeleteDialog() async {
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => const DeleteConfirmDialog(
-        title: 'Hapus Catatan',
-        message: 'Apakah Anda yakin ingin menghapus catatan ini?',
-      ),
-    );
-    if (confirm == true && widget.debtId != null) {
-      context.read<DebtFormBloc>().add(DeleteDebt(widget.debtId!));
-    }
-  }
-
   Future<void> _pickDate() async {
     final date = await showDatePicker(
       context: context,
@@ -100,7 +87,7 @@ class _DebtFormPageState extends State<DebtFormPage> {
     final bgColor = isDark
         ? AppColors.darkBackground
         : AppColors.lightBackground;
-    final cardColor = isDark ? AppColors.darkCard : Colors.white;
+    final cardColor = isDark ? AppColors.darkCard : AppColors.white;
 
     final isDebt = _type == DebtType.debt;
     final accentColor = isDebt ? AppColors.expense : AppColors.income;
@@ -139,16 +126,6 @@ class _DebtFormPageState extends State<DebtFormPage> {
             resizeToAvoidBottomInset: true,
             appBar: PrimaryAppBar(
               title: widget.debtId != null ? 'Edit Catatan' : 'Tambah Catatan',
-              actions: [
-                if (widget.debtId != null)
-                  IconButton(
-                    icon: Icon(
-                      Icons.delete_outline_rounded,
-                      color: AppColors.white,
-                    ),
-                    onPressed: isLoading ? null : _showDeleteDialog,
-                  ),
-              ],
             ),
             body: isLoading || state is DebtFormActionSuccess
                 ? const Center(child: CircularProgressIndicator())
@@ -219,7 +196,7 @@ class _DebtFormPageState extends State<DebtFormPage> {
                 color: cardColor,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withAlpha(13),
+                    color: AppColors.black12,
                     spreadRadius: 2,
                     blurRadius: 10,
                     offset: const Offset(0, -2),

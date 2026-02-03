@@ -42,10 +42,10 @@ class _WalletListPageState extends State<WalletListPage> {
             return Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: isDark ? AppColors.darkCard : Colors.white,
+                color: isDark ? AppColors.darkCard : AppColors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withAlpha(13),
+                    color: AppColors.black.withAlpha(13),
                     spreadRadius: 2,
                     blurRadius: 10,
                     offset: const Offset(0, -2),

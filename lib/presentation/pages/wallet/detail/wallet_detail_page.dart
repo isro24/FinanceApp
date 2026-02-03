@@ -66,7 +66,7 @@ class _WalletDetailPageState extends State<WalletDetailPage> {
                 builder: (context) => IconButton(
                   icon: const Icon(
                     Icons.delete_outline_rounded,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
                   onPressed: () => _deleteWallet(context),
                 ),
@@ -115,7 +115,7 @@ class _WalletDetailPageState extends State<WalletDetailPage> {
                                 Container(
                                   padding: const EdgeInsets.all(12),
                                   decoration: const BoxDecoration(
-                                    color: Colors.white,
+                                    color: AppColors.white,
                                     shape: BoxShape.circle,
                                   ),
                                   child: _buildWalletIcon(wallet.icon),
@@ -126,7 +126,7 @@ class _WalletDetailPageState extends State<WalletDetailPage> {
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.white,
+                                    color: AppColors.white,
                                   ),
                                 ),
                                 const SizedBox(height: 8),
@@ -135,7 +135,7 @@ class _WalletDetailPageState extends State<WalletDetailPage> {
                                   style: const TextStyle(
                                     fontSize: 32,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.white,
+                                    color: AppColors.white,
                                   ),
                                 ),
                               ],
@@ -177,7 +177,7 @@ class _WalletDetailPageState extends State<WalletDetailPage> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: isDark ? Colors.white : Colors.black,
+                          color: isDark ? AppColors.white : AppColors.black,
                         ),
                       ),
                     ),
@@ -213,7 +213,7 @@ class _WalletDetailPageState extends State<WalletDetailPage> {
                             category: category,
                             cardColor: isDark
                                 ? AppColors.darkCard
-                                : Colors.white,
+                                : AppColors.white,
                             onTap: () {
                               //
                             },
@@ -244,7 +244,7 @@ class _WalletDetailPageState extends State<WalletDetailPage> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.darkCard : Colors.white,
+        color: isDark ? AppColors.darkCard : AppColors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark

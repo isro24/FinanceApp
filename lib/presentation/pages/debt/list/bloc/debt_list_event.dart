@@ -11,15 +11,17 @@ class LoadDebts extends DebtListEvent {
   final String query;
   final String sortOption;
   final String filterStatus;
+  final String filterType;
 
   const LoadDebts({
     this.query = '',
     this.sortOption = 'newest',
     this.filterStatus = 'all',
+    this.filterType = 'all',
   });
 
   @override
-  List<Object?> get props => [query, sortOption, filterStatus];
+  List<Object?> get props => [query, sortOption, filterStatus, filterType];
 }
 
 class SearchDebts extends DebtListEvent {

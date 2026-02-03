@@ -181,7 +181,7 @@ class _AnalyticExpenseSectionState extends State<AnalyticExpenseSection> {
                       decoration: BoxDecoration(
                         color: isTouched
                             ? color.withAlpha(25)
-                            : Colors.transparent,
+                            : AppColors.transparent,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(

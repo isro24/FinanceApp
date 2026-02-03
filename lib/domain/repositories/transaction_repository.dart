@@ -5,6 +5,7 @@ abstract class TransactionRepository {
   Future<List<TransactionEntity>> getTransactions();
   Future<TransactionEntity> getTransactionById(int id);
   Future<TransactionEntity?> getTransactionByDebtId(int debtId);
+  Future<List<TransactionEntity>> getTransactionsListByDebtId(int debtId);
   Future<void> addTransaction(TransactionEntity transaction);
   Future<void> updateTransaction(TransactionEntity transaction);
   Future<void> deleteTransaction(int id);

@@ -39,6 +39,19 @@ class TransactionLocalDataSource {
     return TransactionModel.fromMap(_mapColumnNames(result.first));
   }
 
+  Future<List<TransactionModel>> getTransactionsListByDebtId(int debtId) async {
+    final db = await _databaseHelper.database;
+    final result = await db.query(
+      'transactions',
+      where: 'debt_id = ?',
+      whereArgs: [debtId],
+      orderBy: 'date DESC',
+    );
+    return result
+        .map((e) => TransactionModel.fromMap(_mapColumnNames(e)))
+        .toList();
+  }
+
   Future<void> deleteTransactionByDebtId(int debtId) async {
     final db = await _databaseHelper.database;
     await db.delete('transactions', where: 'debt_id = ?', whereArgs: [debtId]);

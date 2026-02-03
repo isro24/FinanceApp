@@ -104,7 +104,7 @@ class HomeStatisticsSection extends StatelessWidget {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.transparent,
+        color: AppColors.transparent,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -319,7 +319,7 @@ class MaxExpenseDialog extends StatelessWidget {
             'Tutup',
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: isDark ? Colors.white : Colors.black87,
+              color: isDark ? AppColors.white : AppColors.black87,
             ),
           ),
         ),

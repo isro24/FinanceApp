@@ -18,11 +18,12 @@ class WalletListLoading extends WalletListState {
 
 class WalletListLoaded extends WalletListState {
   final List<WalletEntity> wallets;
+  final bool showBalance;
 
-  const WalletListLoaded(this.wallets);
+  const WalletListLoaded(this.wallets, {this.showBalance = true});
 
   @override
-  List<Object?> get props => [wallets];
+  List<Object?> get props => [wallets, showBalance];
 }
 
 class WalletListError extends WalletListState {

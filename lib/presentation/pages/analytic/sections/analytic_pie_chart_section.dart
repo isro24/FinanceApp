@@ -29,7 +29,6 @@ class _AnalyticPieChartSectionState extends State<AnalyticPieChartSection> {
 
   @override
   Widget build(BuildContext context) {
-
     final data = _source == AnalyticSource.category
         ? widget.categoryData
         : widget.walletData;
@@ -68,7 +67,7 @@ class _AnalyticPieChartSectionState extends State<AnalyticPieChartSection> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: isDark ? Colors.white : Colors.black,
+                          color: isDark ? AppColors.white : AppColors.black,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -87,7 +86,9 @@ class _AnalyticPieChartSectionState extends State<AnalyticPieChartSection> {
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: isDark ? Colors.black26 : Colors.grey[100],
+                    color: isDark
+                        ? AppColors.black.withAlpha(50)
+                        : AppColors.lightGrey,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -167,7 +168,7 @@ class _AnalyticPieChartSectionState extends State<AnalyticPieChartSection> {
                           titleStyle: TextStyle(
                             fontSize: fontSize,
                             fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                            color: AppColors.white,
                           ),
                         );
                       }),
@@ -194,7 +195,7 @@ class _AnalyticPieChartSectionState extends State<AnalyticPieChartSection> {
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: centerColor == AppColors.divider
-                              ? (isDark ? Colors.white : Colors.black)
+                              ? (isDark ? AppColors.white : AppColors.black)
                               : centerColor,
                         ),
                       ),
@@ -233,7 +234,7 @@ class _AnalyticPieChartSectionState extends State<AnalyticPieChartSection> {
                       decoration: BoxDecoration(
                         color: isTouched
                             ? color.withAlpha(25)
-                            : Colors.transparent,
+                            : AppColors.transparent,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(
@@ -303,7 +304,7 @@ class _AnalyticPieChartSectionState extends State<AnalyticPieChartSection> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Colors.transparent,
+          color: isSelected ? AppColors.primary : AppColors.transparent,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
@@ -311,14 +312,14 @@ class _AnalyticPieChartSectionState extends State<AnalyticPieChartSection> {
             Icon(
               icon,
               size: 16,
-              color: isSelected ? Colors.white : AppColors.divider,
+              color: isSelected ? AppColors.white : AppColors.divider,
             ),
             if (isSelected) ...[
               const SizedBox(width: 6),
               Text(
                 label,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),

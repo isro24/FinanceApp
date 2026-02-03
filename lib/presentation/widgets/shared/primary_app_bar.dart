@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 class PrimaryAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
+  final Widget? customTitle;
   final List<Widget>? actions;
   final Widget? leading;
   final bool centerTitle;
@@ -15,6 +16,7 @@ class PrimaryAppBar extends StatelessWidget implements PreferredSizeWidget {
   const PrimaryAppBar({
     super.key,
     required this.title,
+    this.customTitle,
     this.actions,
     this.leading,
     this.centerTitle = true,
@@ -29,17 +31,19 @@ class PrimaryAppBar extends StatelessWidget implements PreferredSizeWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor =
         backgroundColor ?? (isDark ? AppColors.darkCard : AppColors.primary);
-    final fgColor = foregroundColor ?? Colors.white;
+    final fgColor = foregroundColor ?? AppColors.white;
 
     return AppBar(
-      title: Text(
-        title,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: fgColor,
-          fontSize: 18,
-        ),
-      ),
+      title:
+          customTitle ??
+          Text(
+            title,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: fgColor,
+              fontSize: 18,
+            ),
+          ),
       centerTitle: centerTitle,
       actions: actions,
       bottom: bottom,
@@ -48,7 +52,7 @@ class PrimaryAppBar extends StatelessWidget implements PreferredSizeWidget {
       iconTheme: IconThemeData(color: fgColor),
       actionsIconTheme: IconThemeData(color: fgColor),
       scrolledUnderElevation: 0,
-      surfaceTintColor: Colors.transparent,
+      surfaceTintColor: AppColors.transparent,
       leading:
           leading ??
           (automaticallyImplyLeading && context.canPop()

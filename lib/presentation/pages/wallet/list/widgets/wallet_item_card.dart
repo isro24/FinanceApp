@@ -9,6 +9,7 @@ class WalletItemCard extends StatelessWidget {
   final Color cardColor;
   final VoidCallback onEdit;
   final VoidCallback? onTap;
+  final bool showBalance;
 
   const WalletItemCard({
     super.key,
@@ -16,6 +17,7 @@ class WalletItemCard extends StatelessWidget {
     required this.cardColor,
     required this.onEdit,
     this.onTap,
+    this.showBalance = true,
   });
 
   @override
@@ -31,7 +33,7 @@ class WalletItemCard extends StatelessWidget {
           border: Border.all(color: AppColors.divider.withAlpha(20)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withAlpha(5),
+              color: AppColors.black.withAlpha(5),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -74,7 +76,7 @@ class WalletItemCard extends StatelessWidget {
               ),
             ),
             Material(
-              color: Colors.transparent,
+              color: AppColors.transparent,
               child: InkWell(
                 onTap: onEdit,
                 borderRadius: BorderRadius.circular(10),
@@ -86,7 +88,7 @@ class WalletItemCard extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.edit_rounded,
-                    color: Colors.white,
+                    color: AppColors.white,
                     size: 18,
                   ),
                 ),

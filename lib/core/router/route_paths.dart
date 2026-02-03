@@ -3,6 +3,7 @@ abstract class RoutePaths {
   static const splash = '/splash';
   static const onboarding = '/onboarding';
   static const home = '/';
+  static const auth = '/auth';
 
   // Transaksi
   static const transaction = '/transaction';
@@ -19,6 +20,7 @@ abstract class RoutePaths {
   // Utang
   static const debt = '/debt';
   static const debtAdd = '/debt/add';
+  static const debtDetail = '/debt/detail';
 
   // Dompet
   static const wallet = '/wallet';

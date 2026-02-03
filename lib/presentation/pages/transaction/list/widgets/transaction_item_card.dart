@@ -4,7 +4,6 @@ import 'package:finance_app/core/theme/app_colors.dart';
 import 'package:finance_app/core/utils/currency_formatter.dart';
 import 'package:finance_app/domain/entities/category_entity.dart';
 import 'package:finance_app/domain/entities/transaction_entity.dart';
-import 'package:finance_app/presentation/widgets/shared/snackbar_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -140,46 +139,29 @@ class TransactionItemCard extends StatelessWidget {
             ),
             if (showTime) ...[
               const SizedBox(width: 8),
-              if (transaction.debtId != null && transaction.debtId! > 0)
-                GestureDetector(
-                  onTap: () {
-                    SnackBarHelper.show(
-                      context,
-                      message:
-                          'Transaksi ini dikelola otomatis. Silakan cek di menu Utang.',
-                      isError: true,
-                    );
-                  },
-                  child: Icon(
-                    Icons.lock_outline_rounded,
-                    size: 16,
-                    color: AppColors.divider.withAlpha(102),
+              InkWell(
+                onTap: onEditTap,
+                borderRadius: BorderRadius.circular(8),
+                child: Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withAlpha(102),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
-                )
-              else
-                InkWell(
-                  onTap: onEditTap,
-                  borderRadius: BorderRadius.circular(8),
-                  child: Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(8),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withAlpha(102),
-                          blurRadius: 4,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.edit_rounded,
-                      size: 16,
-                      color: Colors.white,
-                    ),
+                  child: const Icon(
+                    Icons.edit_rounded,
+                    size: 16,
+                    color: AppColors.white,
                   ),
                 ),
+              ),
             ],
           ],
         ),

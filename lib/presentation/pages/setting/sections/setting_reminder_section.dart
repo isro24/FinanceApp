@@ -47,7 +47,7 @@ class ReminderSection extends StatelessWidget {
                   children: [
                     SettingTile(
                       icon: Icons.notifications_active_rounded,
-                      iconColor: Colors.orangeAccent,
+                      iconColor: AppColors.warning,
                       title: 'Pengingat Harian',
                       subtitle: 'Bantu jaga kedisiplinan mencatat',
                       trailing: Switch(
@@ -73,19 +73,21 @@ class ReminderSection extends StatelessWidget {
                       ),
                       SettingTile(
                         icon: Icons.access_time_filled_rounded,
-                        iconColor: Colors.blue,
+                        iconColor: AppColors.primary,
                         title: 'Waktu Pengingat',
                         subtitle: state.reminderTime.format(context),
                         trailing: Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
-                            color: isDark ? Colors.white10 : Colors.black12,
+                            color: isDark
+                                ? AppColors.white10
+                                : AppColors.black12,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Icon(
                             Icons.keyboard_arrow_right_rounded,
                             size: 20,
-                            color: Colors.grey,
+                            color: AppColors.divider,
                           ),
                         ),
                         onTap: () => _selectTime(context, state.reminderTime),

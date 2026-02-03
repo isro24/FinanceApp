@@ -269,7 +269,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                 color: cardColor,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withAlpha(13),
+                    color: AppColors.black.withAlpha(13),
                     spreadRadius: 2,
                     blurRadius: 10,
                     offset: const Offset(0, -2),

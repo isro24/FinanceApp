@@ -120,7 +120,7 @@ class _AnalyticWalletSectionState extends State<AnalyticWalletSection> {
                         titleStyle: TextStyle(
                           fontSize: fontSize,
                           fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       );
                     }),
@@ -182,7 +182,9 @@ class _AnalyticWalletSectionState extends State<AnalyticWalletSection> {
                   horizontal: 12,
                 ),
                 decoration: BoxDecoration(
-                  color: isTouched ? color.withAlpha(25) : Colors.transparent,
+                  color: isTouched
+                      ? color.withAlpha(25)
+                      : AppColors.transparent,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(

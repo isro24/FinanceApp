@@ -23,6 +23,7 @@ final class DebtListLoaded extends DebtListState {
   final String query;
   final String sortOption;
   final String filterStatus;
+  final String filterType;
 
   const DebtListLoaded({
     required this.debts,
@@ -31,6 +32,7 @@ final class DebtListLoaded extends DebtListState {
     this.query = '',
     this.sortOption = 'newest',
     this.filterStatus = 'all',
+    this.filterType = 'all',
   });
 
   DebtListLoaded copyWith({
@@ -40,6 +42,7 @@ final class DebtListLoaded extends DebtListState {
     String? query,
     String? sortOption,
     String? filterStatus,
+    String? filterType,
   }) {
     return DebtListLoaded(
       debts: debts ?? this.debts,
@@ -48,6 +51,7 @@ final class DebtListLoaded extends DebtListState {
       query: query ?? this.query,
       sortOption: sortOption ?? this.sortOption,
       filterStatus: filterStatus ?? this.filterStatus,
+      filterType: filterType ?? this.filterType,
     );
   }
 
@@ -59,6 +63,7 @@ final class DebtListLoaded extends DebtListState {
     query,
     sortOption,
     filterStatus,
+    filterType,
   ];
 }
 

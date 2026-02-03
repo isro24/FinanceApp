@@ -24,7 +24,7 @@ class TypeToggleButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.darkCard : Colors.grey.shade200,
+          color: isDark ? AppColors.darkCard : AppColors.lightGrey,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -38,7 +38,7 @@ class TypeToggleButton extends StatelessWidget {
                   duration: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   decoration: BoxDecoration(
-                    color: isSelected ? option.color : Colors.transparent,
+                    color: isSelected ? option.color : AppColors.transparent,
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: isSelected
                         ? [
@@ -56,7 +56,7 @@ class TypeToggleButton extends StatelessWidget {
                       style: TextStyle(
                         color: isSelected
                             ? AppColors.white
-                            : Colors.grey.shade600,
+                            : AppColors.inactiveText,
                         fontWeight: isSelected
                             ? FontWeight.bold
                             : FontWeight.w500,

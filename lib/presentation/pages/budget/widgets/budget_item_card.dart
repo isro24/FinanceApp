@@ -68,7 +68,7 @@ class BudgetItemCard extends StatelessWidget {
               Row(
                 children: [
                   Material(
-                    color: Colors.transparent,
+                    color: AppColors.transparent,
                     child: InkWell(
                       onTap: onEdit,
                       borderRadius: BorderRadius.circular(10),
@@ -80,7 +80,7 @@ class BudgetItemCard extends StatelessWidget {
                         ),
                         child: const Icon(
                           Icons.edit_rounded,
-                          color: Colors.white,
+                          color: AppColors.white,
                           size: 18,
                         ),
                       ),
@@ -88,7 +88,7 @@ class BudgetItemCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Material(
-                    color: Colors.transparent,
+                    color: AppColors.transparent,
                     child: InkWell(
                       onTap: onDelete,
                       borderRadius: BorderRadius.circular(10),
@@ -100,7 +100,7 @@ class BudgetItemCard extends StatelessWidget {
                         ),
                         child: const Icon(
                           Icons.delete_outline_rounded,
-                          color: Colors.white,
+                          color: AppColors.white,
                           size: 18,
                         ),
                       ),

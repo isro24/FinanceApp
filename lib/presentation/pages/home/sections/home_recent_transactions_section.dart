@@ -41,7 +41,7 @@ class HomeRecentTransactionsSection extends StatelessWidget {
                   vertical: 8,
                 ),
                 backgroundColor: isDark
-                    ? Colors.white
+                    ? AppColors.white
                     : AppColors.divider.withAlpha(30),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
@@ -55,14 +55,14 @@ class HomeRecentTransactionsSection extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: isDark ? Colors.black : Colors.black87,
+                      color: isDark ? AppColors.black : AppColors.black87,
                     ),
                   ),
                   const SizedBox(width: 4),
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 16,
-                    color: isDark ? Colors.black : Colors.black87,
+                    color: isDark ? AppColors.black : AppColors.black87,
                   ),
                 ],
               ),

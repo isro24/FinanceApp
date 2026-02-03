@@ -71,7 +71,7 @@ class WalletIconSection extends StatelessWidget {
         const SizedBox(height: 20),
         const Text(
           'Atau Icon Standar',
-          style: TextStyle(fontSize: 14, color: Colors.grey),
+          style: TextStyle(fontSize: 14, color: AppColors.divider),
         ),
         const SizedBox(height: 8),
         Wrap(
@@ -138,10 +138,13 @@ class WalletIconSection extends StatelessWidget {
               : AppColors.divider.withAlpha(20),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppColors.primary : Colors.transparent,
+            color: isSelected ? AppColors.primary : AppColors.transparent,
           ),
         ),
-        child: Icon(icon, color: isSelected ? Colors.white : AppColors.primary),
+        child: Icon(
+          icon,
+          color: isSelected ? AppColors.white : AppColors.primary,
+        ),
       ),
     );
   }

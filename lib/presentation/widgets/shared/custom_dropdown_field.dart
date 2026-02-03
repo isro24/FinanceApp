@@ -27,7 +27,7 @@ class CustomDropdownField<T> extends StatelessWidget {
     final defaultFillColor = isDark
         ? AppColors.darkCard
         : AppColors.lightBackground;
-    final dropdownColor = isDark ? AppColors.darkCard : Colors.white;
+    final dropdownColor = isDark ? AppColors.darkCard : AppColors.white;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

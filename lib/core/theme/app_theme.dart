@@ -40,7 +40,7 @@ class AppTheme {
 
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: AppColors.lightPrimary,
-      foregroundColor: Colors.white,
+      foregroundColor: AppColors.white,
     ),
   );
 
@@ -56,8 +56,8 @@ class AppTheme {
     ),
 
     splashFactory: InkRipple.splashFactory,
-    highlightColor: Colors.white.withAlpha(26),
-    splashColor: Colors.white.withAlpha(26),
+    highlightColor: AppColors.white.withAlpha(26),
+    splashColor: AppColors.white.withAlpha(26),
 
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.darkBackground,

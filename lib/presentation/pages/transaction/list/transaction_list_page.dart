@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:finance_app/core/theme/app_colors.dart';
 import 'package:finance_app/core/router/route_paths.dart';
 import 'package:finance_app/presentation/pages/transaction/list/sections/transaction_date_select_section.dart';
 import 'package:finance_app/presentation/pages/transaction/list/sections/transaction_list_section.dart';
@@ -29,6 +30,7 @@ class TransactionListPage extends StatefulWidget {
 class _TransactionListPageState extends State<TransactionListPage> {
   final TextEditingController _searchController = TextEditingController();
   bool _showSummary = true;
+  bool _showTransfers = true;
 
   @override
   void initState() {
@@ -41,6 +43,7 @@ class _TransactionListPageState extends State<TransactionListPage> {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       _showSummary = prefs.getBool('show_summary') ?? true;
+      _showTransfers = prefs.getBool('show_transfers') ?? true;
     });
   }
 
@@ -112,15 +115,22 @@ class _TransactionListPageState extends State<TransactionListPage> {
       context: context,
       isScrollControlled: true,
       useRootNavigator: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       builder: (context) => BlocProvider.value(
         value: bloc,
         child: TransactionFilterModal(
           currentSort: state.sortOption,
           currentFilterType: state.filterType,
           showSummary: _showSummary,
-          onApply: (sort, filter, summary) {
-            setState(() => _showSummary = summary);
+          showTransfers: _showTransfers,
+          onApply: (sort, filter, summary, showTransfers) async {
+            setState(() {
+              _showSummary = summary;
+              _showTransfers = showTransfers;
+            });
+            final prefs = await SharedPreferences.getInstance();
+            await prefs.setBool('show_summary', summary);
+            await prefs.setBool('show_transfers', showTransfers);
             bloc.add(
               LoadTransactions(
                 query: _searchController.text,
@@ -216,17 +226,20 @@ class _TransactionListPageState extends State<TransactionListPage> {
                   },
                   onFilterTap: () => _showFilterModal(context, state),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 if (_showSummary) ...[
                   TransactionSummarySection(
                     totalIncome: state.totalIncome,
                     totalExpense: state.totalExpense,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 6),
                 ],
-                const SizedBox(height: 8),
                 TransactionListSection(
-                  transactions: state.transactions,
+                  transactions: _showTransfers
+                      ? state.transactions
+                      : state.transactions
+                            .where((t) => t.categoryId != 0)
+                            .toList(),
                   categoriesMap: state.categoriesMap,
                   walletsMap: state.walletsMap,
                   onTap: (transaction) => _showDetailModal(

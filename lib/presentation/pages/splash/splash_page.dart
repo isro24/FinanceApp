@@ -1,4 +1,5 @@
 import 'package:finance_app/core/notifier/theme_notifier.dart';
+import 'package:finance_app/core/theme/app_colors.dart';
 import 'package:finance_app/core/router/route_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -80,8 +81,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
     // mengatur system UI style
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        systemNavigationBarColor: Colors.transparent,
+        statusBarColor: AppColors.transparent,
+        systemNavigationBarColor: AppColors.transparent,
         systemNavigationBarIconBrightness: Brightness.light,
         statusBarIconBrightness: Brightness.light,
         systemNavigationBarContrastEnforced: false,
@@ -97,10 +98,13 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
       if (mounted) {
         final prefs = await SharedPreferences.getInstance();
         final hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
+        final isAppLockEnabled = prefs.getBool('app_lock_enabled') ?? false;
 
         if (mounted) {
           _exitController.forward().then((_) {
-            if (hasSeenOnboarding) {
+            if (isAppLockEnabled) {
+              context.go(RoutePaths.auth);
+            } else if (hasSeenOnboarding) {
               context.go(RoutePaths.home);
             } else {
               context.go(RoutePaths.onboarding);
@@ -121,8 +125,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
     final isDark = themeNotifier.value == ThemeMode.dark;
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        systemNavigationBarColor: Colors.transparent,
+        statusBarColor: AppColors.transparent,
+        systemNavigationBarColor: AppColors.transparent,
         systemNavigationBarIconBrightness: isDark
             ? Brightness.light
             : Brightness.dark,
@@ -163,8 +167,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: isDark
-                      ? [const Color(0xFF0F172A), const Color(0xFF1E293B)]
-                      : [const Color(0xFF1E40AF), const Color(0xFF3B82F6)],
+                      ? [AppColors.splashDarkStart, AppColors.splashDarkEnd]
+                      : [AppColors.splashLightStart, AppColors.splashLightEnd],
                 ),
               ),
             ),
@@ -205,17 +209,17 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                         child: Container(
                           padding: const EdgeInsets.all(24),
                           decoration: BoxDecoration(
-                            color: Colors.white.withAlpha(30),
+                            color: AppColors.white.withAlpha(30),
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withAlpha(20),
+                                color: AppColors.black.withAlpha(20),
                                 blurRadius: 30 + _floatAnimation.value.abs(),
                                 spreadRadius: 5,
                               ),
                             ],
                             border: Border.all(
-                              color: Colors.white.withAlpha(40),
+                              color: AppColors.white.withAlpha(40),
                               width: 1,
                             ),
                           ),
@@ -255,7 +259,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.white.withAlpha((opacity * 255).toInt()),
+          color: AppColors.white.withAlpha((opacity * 255).toInt()),
         ),
       ),
     );

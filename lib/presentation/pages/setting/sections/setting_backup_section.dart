@@ -29,7 +29,7 @@ class BackupSection extends StatelessWidget {
             onPressed: () => Navigator.pop(context, true),
             child: const Text(
               'Ya, Pulihkan',
-              style: TextStyle(color: Colors.red),
+              style: TextStyle(color: AppColors.expense),
             ),
           ),
         ],
@@ -66,7 +66,7 @@ class BackupSection extends StatelessWidget {
                   children: [
                     SettingTile(
                       icon: Icons.cloud_upload_rounded,
-                      iconColor: Colors.blue,
+                      iconColor: AppColors.primary,
                       title: 'Cadangan Cloud',
                       subtitle: state.lastBackupDate == null
                           ? 'Belum ada cadangan'
@@ -85,7 +85,7 @@ class BackupSection extends StatelessWidget {
                               },
                               icon: const Icon(
                                 Icons.sync_rounded,
-                                color: Colors.blue,
+                                color: AppColors.primary,
                               ),
                             ),
                       onTap: state.isBackupLoading
@@ -100,7 +100,7 @@ class BackupSection extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Divider(
                         height: 1,
-                        color: isDark ? Colors.white10 : Colors.black12,
+                        color: isDark ? AppColors.white10 : AppColors.black12,
                       ),
                     ),
                     SettingTile(

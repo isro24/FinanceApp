@@ -49,7 +49,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final backgroundColor = isDark
         ? Theme.of(context).scaffoldBackgroundColor
-        : Colors.white;
+        : AppColors.white;
 
     return Scaffold(
       backgroundColor: backgroundColor,

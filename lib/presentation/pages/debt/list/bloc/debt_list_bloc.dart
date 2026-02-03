@@ -42,6 +42,7 @@ class DebtListBloc extends Bloc<DebtListEvent, DebtListState> {
           query: currentState.query,
           sortOption: currentState.sortOption,
           filterStatus: currentState.filterStatus,
+          filterType: currentState.filterType,
         ),
       );
     } else {
@@ -62,6 +63,7 @@ class DebtListBloc extends Bloc<DebtListEvent, DebtListState> {
         query: event.query,
         sortOption: event.sortOption,
         filterStatus: event.filterStatus,
+        filterType: event.filterType,
       );
 
       emit(
@@ -72,6 +74,7 @@ class DebtListBloc extends Bloc<DebtListEvent, DebtListState> {
           query: event.query,
           sortOption: event.sortOption,
           filterStatus: event.filterStatus,
+          filterType: event.filterType,
         ),
       );
     } catch (e) {
@@ -90,6 +93,7 @@ class DebtListBloc extends Bloc<DebtListEvent, DebtListState> {
           query: event.query,
           sortOption: currentState.sortOption,
           filterStatus: currentState.filterStatus,
+          filterType: currentState.filterType,
         ),
       );
     }
@@ -106,6 +110,7 @@ class DebtListBloc extends Bloc<DebtListEvent, DebtListState> {
           query: currentState.query,
           sortOption: event.sortOption,
           filterStatus: currentState.filterStatus,
+          filterType: currentState.filterType,
         ),
       );
     }
@@ -122,6 +127,7 @@ class DebtListBloc extends Bloc<DebtListEvent, DebtListState> {
           query: currentState.query,
           sortOption: currentState.sortOption,
           filterStatus: event.filterStatus,
+          filterType: currentState.filterType,
         ),
       );
     }

@@ -259,7 +259,7 @@ class TransactionDetailModal extends StatelessWidget {
                   'Tutup',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: isDark ? Colors.white : Colors.black87,
+                    color: isDark ? AppColors.white : AppColors.black87,
                   ),
                 ),
               ),
@@ -284,7 +284,7 @@ class TransactionDetailModal extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.delete_outline_rounded,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
                 ),
               ),

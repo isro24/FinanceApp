@@ -93,7 +93,7 @@ class _BudgetPageState extends State<BudgetPage> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final cardColor = isDark ? AppColors.darkCard : Colors.white;
+    final cardColor = isDark ? AppColors.darkCard : AppColors.white;
 
     return BlocListener<BudgetBloc, BudgetState>(
       listener: (context, state) {
@@ -160,7 +160,7 @@ class _BudgetPageState extends State<BudgetPage> {
                   color: cardColor,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withAlpha(13),
+                      color: AppColors.black.withAlpha(13),
                       spreadRadius: 2,
                       blurRadius: 10,
                       offset: const Offset(0, -2),

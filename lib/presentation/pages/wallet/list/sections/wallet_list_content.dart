@@ -15,7 +15,7 @@ class WalletListContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final cardColor = isDark ? AppColors.darkCard : Colors.white;
+    final cardColor = isDark ? AppColors.darkCard : AppColors.white;
 
     return BlocBuilder<WalletListBloc, WalletListState>(
       builder: (context, state) {
@@ -51,6 +51,7 @@ class WalletListContent extends StatelessWidget {
               return WalletItemCard(
                 wallet: wallet,
                 cardColor: displayColor,
+                showBalance: state.showBalance,
                 onTap: () {
                   context.push(RoutePaths.walletDetail, extra: wallet.id);
                 },

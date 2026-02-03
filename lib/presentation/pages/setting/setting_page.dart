@@ -5,6 +5,7 @@ import 'package:finance_app/presentation/pages/setting/bloc/setting_state.dart';
 import 'package:finance_app/presentation/pages/setting/sections/setting_appearance_section.dart';
 import 'package:finance_app/presentation/pages/setting/sections/setting_backup_section.dart';
 import 'package:finance_app/presentation/pages/setting/sections/setting_reminder_section.dart';
+import 'package:finance_app/presentation/pages/setting/sections/setting_security_section.dart';
 import 'package:finance_app/presentation/widgets/shared/snackbar_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -63,6 +64,8 @@ class _SettingPageState extends State<SettingPage> {
               child: Column(
                 children: [
                   const AppearanceSection(),
+                  const SizedBox(height: 32),
+                  const SecuritySection(),
                   const SizedBox(height: 32),
                   const ReminderSection(),
                   const SizedBox(height: 32),

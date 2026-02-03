@@ -34,6 +34,7 @@ class GetHomeStatsUseCase {
     int expense = 0;
     for (final t in transactions) {
       if (t.categoryId == 0) continue;
+      if (t.debtId != null) continue;
 
       final category = map[t.categoryId];
       if (category?.isSystem == true) continue;
@@ -50,7 +51,8 @@ class GetHomeStatsUseCase {
       final isSameMonth = t.date.year == now.year && t.date.month == now.month;
       final isNotSystem = map[t.categoryId]?.isSystem != true;
       final isNotZeroCategory = t.categoryId != 0;
-      return isSameMonth && isNotSystem && isNotZeroCategory;
+      final isNotDebt = t.debtId == null;
+      return isSameMonth && isNotSystem && isNotZeroCategory && isNotDebt;
     }).toList();
 
     final expenseTransactions = monthTransactions
@@ -72,6 +74,11 @@ class GetHomeStatsUseCase {
         ? map[maxExpenseTransaction.categoryId]?.name
         : null;
 
+    final recentTransactions = transactions
+        .where((t) => t.debtId == null)
+        .take(5)
+        .toList();
+
     return HomeStatsOutput(
       balance: balance,
       income: income,
@@ -80,7 +87,7 @@ class GetHomeStatsUseCase {
       avgExpense: avgExpense,
       maxExpenseTransaction: maxExpenseTransaction,
       maxExpenseCategoryName: maxExpCatName,
-      recentTransactions: transactions.take(5).toList(),
+      recentTransactions: recentTransactions,
       categoriesMap: map,
       wallets: wallets,
     );

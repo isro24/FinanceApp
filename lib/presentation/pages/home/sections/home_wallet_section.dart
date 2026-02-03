@@ -18,19 +18,22 @@ class HomeWalletSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? null : AppColors.black;
+
     if (wallets.isEmpty) return const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Text(
             'DAFTAR DOMPET',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: textColor,
               letterSpacing: 1.2,
             ),
           ),
@@ -54,7 +57,7 @@ class HomeWalletSection extends StatelessWidget {
 
   Widget _buildWalletCard(BuildContext context, WalletEntity wallet) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    Color displayColor = isDark ? AppColors.darkCard : Colors.white;
+    Color displayColor = isDark ? AppColors.darkCard : AppColors.white;
 
     if (wallet.color != null) {
       final intColor = int.tryParse(wallet.color!);
@@ -80,7 +83,7 @@ class HomeWalletSection extends StatelessWidget {
           border: Border.all(color: AppColors.divider.withAlpha(20)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withAlpha(5),
+              color: AppColors.black.withAlpha(5),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),

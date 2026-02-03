@@ -5,8 +5,10 @@ import 'package:finance_app/presentation/pages/analytic/bloc/analytic_event.dart
 import 'package:finance_app/presentation/pages/budget/bloc/budget_event.dart';
 import 'package:finance_app/presentation/pages/budget/budget_page.dart';
 import 'package:finance_app/presentation/pages/category/category_list_page.dart';
+import 'package:finance_app/presentation/pages/debt/detail/debt_detail_page.dart';
 import 'package:finance_app/presentation/pages/debt/form/debt_form_page.dart';
 import 'package:finance_app/presentation/pages/debt/list/debt_list_page.dart';
+
 import 'package:finance_app/presentation/pages/home/bloc/home_bloc.dart';
 import 'package:finance_app/presentation/pages/home/bloc/home_event.dart';
 import 'package:finance_app/presentation/pages/home/home_page.dart';
@@ -20,6 +22,9 @@ import 'package:finance_app/presentation/pages/analytic/bloc/analytic_bloc.dart'
 import 'package:finance_app/presentation/pages/budget/bloc/budget_bloc.dart';
 import 'package:finance_app/presentation/pages/category/bloc/category_bloc.dart';
 import 'package:finance_app/presentation/pages/debt/list/bloc/debt_list_bloc.dart';
+import 'package:finance_app/presentation/pages/auth/auth_page.dart';
+import 'package:finance_app/presentation/pages/auth/bloc/auth_bloc.dart';
+import 'package:finance_app/presentation/pages/auth/bloc/auth_event.dart';
 import 'package:finance_app/presentation/pages/debt/form/bloc/debt_form_bloc.dart';
 import 'package:finance_app/presentation/pages/setting/bloc/setting_bloc.dart';
 import 'package:finance_app/presentation/pages/transaction/list/transaction_list_page.dart';
@@ -63,6 +68,21 @@ final router = GoRouter(
           );
         },
         transitionDuration: const Duration(milliseconds: 1500),
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.auth,
+      builder: (context, state) => BlocProvider(
+        create: (context) => AuthBloc(
+          verifyPinUseCase: sl.verifyPinUseCase,
+          authenticateBiometricUseCase: sl.authenticateBiometricUseCase,
+          isBiometricAvailableUseCase: sl.isBiometricAvailableUseCase,
+          isBiometricEnabledUseCase: sl.isBiometricEnabledUseCase,
+          getAppLockStatusUseCase: sl.getAppLockStatusUseCase,
+          getLockMethodUseCase: sl.getLockMethodUseCase,
+          hasPinUseCase: sl.hasPinUseCase,
+        )..add(AppStarted()),
+        child: const AuthPage(),
       ),
     ),
     GoRoute(
@@ -143,6 +163,16 @@ final router = GoRouter(
               restoreBackupUseCase: sl.restoreBackupUseCase,
               signInUseCase: sl.signInUseCase,
               getLastBackupDateUseCase: sl.getLastBackupDateUseCase,
+              setAppLockStatusUseCase: sl.setAppLockStatusUseCase,
+              getAppLockStatusUseCase: sl.getAppLockStatusUseCase,
+              savePinUseCase: sl.savePinUseCase,
+              isPinSetUseCase: sl.hasPinUseCase,
+              isBiometricAvailableUseCase: sl.isBiometricAvailableUseCase,
+              isBiometricEnabledUseCase: sl.isBiometricEnabledUseCase,
+              setBiometricEnabledUseCase: sl.setBiometricEnabledUseCase,
+              authenticateBiometricUseCase: sl.authenticateBiometricUseCase,
+              getLockMethodUseCase: sl.getLockMethodUseCase,
+              setLockMethodUseCase: sl.setLockMethodUseCase,
             ),
             child: const SettingPage(),
           ),
@@ -208,6 +238,15 @@ final router = GoRouter(
           ),
           child: DebtFormPage(debtId: id),
         );
+      },
+    ),
+    GoRoute(
+      path: RoutePaths.debtDetail,
+      builder: (context, state) {
+        final extra = state.extra as Map<String, dynamic>;
+        final id = extra['id'] as int;
+        final title = extra['title'] as String?;
+        return DebtDetailPage(debtId: id, initialTitle: title);
       },
     ),
     GoRoute(

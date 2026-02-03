@@ -8,6 +8,8 @@ class UpdateWalletBalanceUseCase {
   UpdateWalletBalanceUseCase(this._walletRepository);
 
   Future<void> execute(TransactionEntity tx, {required bool isAddition}) async {
+    if (tx.debtId != null) return;
+
     final wallet = await _walletRepository.getWalletById(tx.walletId);
     if (wallet == null) return;
 

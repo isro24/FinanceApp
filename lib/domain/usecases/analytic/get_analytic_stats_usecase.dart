@@ -27,7 +27,8 @@ class GetAnalyticStatsUseCase {
        _walletRepository = walletRepository;
 
   Future<AnalyticStatsOutput> execute(DateTime budgetMonth) async {
-    final transactions = await _transactionRepository.getTransactions();
+    final all = await _transactionRepository.getTransactions();
+    final transactions = all.where((t) => t.debtId == null).toList();
     final categories = await _categoryRepository.getCategories();
     final budgets = await _budgetRepository.getBudgets(
       budgetMonth.month,

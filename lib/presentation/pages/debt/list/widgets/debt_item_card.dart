@@ -8,12 +8,14 @@ import 'package:intl/intl.dart';
 
 class DebtItemCard extends StatelessWidget {
   final DebtEntity debt;
+  final VoidCallback? onTap;
   final VoidCallback? onDoubleTap;
   final VoidCallback? onEdit;
 
   const DebtItemCard({
     super.key,
     required this.debt,
+    this.onTap,
     this.onDoubleTap,
     this.onEdit,
   });
@@ -31,6 +33,7 @@ class DebtItemCard extends StatelessWidget {
     final sign = isDebt ? '-' : '+';
 
     return GestureDetector(
+      onTap: onTap,
       onDoubleTap: onDoubleTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
@@ -129,7 +132,7 @@ class DebtItemCard extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Material(
-              color: Colors.transparent,
+              color: AppColors.transparent,
               child: InkWell(
                 onTap: onEdit,
                 borderRadius: BorderRadius.circular(10),
@@ -141,7 +144,7 @@ class DebtItemCard extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.edit_rounded,
-                    color: Colors.white,
+                    color: AppColors.white,
                     size: 18,
                   ),
                 ),

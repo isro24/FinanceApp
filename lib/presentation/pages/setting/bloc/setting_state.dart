@@ -23,6 +23,11 @@ final class SettingLoaded extends SettingState {
   final String? lastBackupDate;
   final bool isBackupLoading;
   final bool isAutoSyncEnabled;
+  final bool isAppLockEnabled;
+  final bool isPrivacyModeEnabled;
+  final bool isBiometricSupported;
+  final bool isBiometricEnabled;
+  final String lockMethod; // 'device' or 'app_pin'
 
   const SettingLoaded({
     required this.themeMode,
@@ -31,6 +36,11 @@ final class SettingLoaded extends SettingState {
     this.lastBackupDate,
     this.isBackupLoading = false,
     this.isAutoSyncEnabled = false,
+    this.isAppLockEnabled = false,
+    this.isPrivacyModeEnabled = false,
+    this.isBiometricSupported = false,
+    this.isBiometricEnabled = false,
+    this.lockMethod = 'app_pin',
   });
 
   @override
@@ -41,6 +51,11 @@ final class SettingLoaded extends SettingState {
     lastBackupDate,
     isBackupLoading,
     isAutoSyncEnabled,
+    isAppLockEnabled,
+    isPrivacyModeEnabled,
+    isBiometricSupported,
+    isBiometricEnabled,
+    lockMethod,
   ];
 
   SettingLoaded copyWith({
@@ -50,6 +65,11 @@ final class SettingLoaded extends SettingState {
     String? lastBackupDate,
     bool? isBackupLoading,
     bool? isAutoSyncEnabled,
+    bool? isAppLockEnabled,
+    bool? isPrivacyModeEnabled,
+    bool? isBiometricSupported,
+    bool? isBiometricEnabled,
+    String? lockMethod,
   }) {
     return SettingLoaded(
       themeMode: themeMode ?? this.themeMode,
@@ -58,6 +78,11 @@ final class SettingLoaded extends SettingState {
       lastBackupDate: lastBackupDate ?? this.lastBackupDate,
       isBackupLoading: isBackupLoading ?? this.isBackupLoading,
       isAutoSyncEnabled: isAutoSyncEnabled ?? this.isAutoSyncEnabled,
+      isAppLockEnabled: isAppLockEnabled ?? this.isAppLockEnabled,
+      isPrivacyModeEnabled: isPrivacyModeEnabled ?? this.isPrivacyModeEnabled,
+      isBiometricSupported: isBiometricSupported ?? this.isBiometricSupported,
+      isBiometricEnabled: isBiometricEnabled ?? this.isBiometricEnabled,
+      lockMethod: lockMethod ?? this.lockMethod,
     );
   }
 }

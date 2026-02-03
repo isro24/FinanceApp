@@ -6,12 +6,15 @@ import 'package:flutter/material.dart';
 class DebtFilterModal extends StatefulWidget {
   final String currentSort;
   final String currentFilterStatus;
-  final Function(String sortOption, String filterStatus) onApply;
+  final String currentFilterType;
+  final Function(String sortOption, String filterStatus, String filterType)
+  onApply;
 
   const DebtFilterModal({
     super.key,
     required this.currentSort,
     required this.currentFilterStatus,
+    required this.currentFilterType,
     required this.onApply,
   });
 
@@ -22,16 +25,18 @@ class DebtFilterModal extends StatefulWidget {
 class _DebtFilterModalState extends State<DebtFilterModal> {
   late String _selectedSort;
   late String _selectedFilterStatus;
+  late String _selectedFilterType;
 
   @override
   void initState() {
     super.initState();
     _selectedSort = widget.currentSort;
     _selectedFilterStatus = widget.currentFilterStatus;
+    _selectedFilterType = widget.currentFilterType;
   }
 
   void _applyFilter() {
-    widget.onApply(_selectedSort, _selectedFilterStatus);
+    widget.onApply(_selectedSort, _selectedFilterStatus, _selectedFilterType);
     Navigator.pop(context);
   }
 
@@ -81,17 +86,57 @@ class _DebtFilterModalState extends State<DebtFilterModal> {
           const SizedBox(height: 24),
 
           const Text(
+            'Tipe',
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+          ),
+          const SizedBox(height: 12),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _buildTypeChip('Semua', 'all', null, isStatus: false),
+                const SizedBox(width: 10),
+                _buildTypeChip(
+                  UiLabels.debt,
+                  'debt',
+                  AppColors.expense,
+                  isStatus: false,
+                ),
+                const SizedBox(width: 10),
+                _buildTypeChip(
+                  UiLabels.credit,
+                  'credit',
+                  AppColors.income,
+                  isStatus: false,
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 24),
+
+          const Text(
             'Status',
             style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
           ),
           const SizedBox(height: 12),
           Row(
             children: [
-              _buildTypeChip('Semua', 'all'),
+              _buildTypeChip('Semua', 'all', null, isStatus: true),
               const SizedBox(width: 10),
-              _buildTypeChip(UiLabels.paid, 'paid', Colors.green),
+              _buildTypeChip(
+                UiLabels.paid,
+                'paid',
+                Colors.green,
+                isStatus: true,
+              ),
               const SizedBox(width: 10),
-              _buildTypeChip(UiLabels.unpaid, 'unpaid', Colors.red),
+              _buildTypeChip(
+                UiLabels.unpaid,
+                'unpaid',
+                Colors.red,
+                isStatus: true,
+              ),
             ],
           ),
 
@@ -104,8 +149,15 @@ class _DebtFilterModalState extends State<DebtFilterModal> {
     );
   }
 
-  Widget _buildTypeChip(String label, String value, [Color? color]) {
-    final isSelected = _selectedFilterStatus == value;
+  Widget _buildTypeChip(
+    String label,
+    String value,
+    Color? color, {
+    required bool isStatus,
+  }) {
+    final isSelected = isStatus
+        ? _selectedFilterStatus == value
+        : _selectedFilterType == value;
     final chipColor = isSelected
         ? (color ?? AppColors.primary)
         : AppColors.divider.withAlpha(50);
@@ -114,7 +166,15 @@ class _DebtFilterModalState extends State<DebtFilterModal> {
         : Theme.of(context).textTheme.bodyMedium?.color;
 
     return GestureDetector(
-      onTap: () => setState(() => _selectedFilterStatus = value),
+      onTap: () {
+        setState(() {
+          if (isStatus) {
+            _selectedFilterStatus = value;
+          } else {
+            _selectedFilterType = value;
+          }
+        });
+      },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(

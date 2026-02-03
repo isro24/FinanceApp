@@ -58,7 +58,7 @@ class WalletColorSection extends StatelessWidget {
                   ],
                 ),
                 child: isSelected
-                    ? const Icon(Icons.check, color: Colors.white)
+                    ? const Icon(Icons.check, color: AppColors.white)
                     : null,
               ),
             );

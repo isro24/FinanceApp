@@ -113,8 +113,8 @@ class _CategoryListPageState extends State<CategoryListPage>
           title: 'Kategori',
           bottom: TabBar(
             controller: _tabController,
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.grey,
+            labelColor: AppColors.white,
+            unselectedLabelColor: AppColors.grey,
             labelStyle: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -210,7 +210,7 @@ class _CategoryListPageState extends State<CategoryListPage>
             color: cardColor,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withAlpha(13),
+                color: AppColors.black.withAlpha(13),
                 spreadRadius: 2,
                 blurRadius: 10,
                 offset: const Offset(0, -2),

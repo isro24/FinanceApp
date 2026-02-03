@@ -43,7 +43,7 @@ class CategoryListSection extends StatelessWidget {
                   color: color,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(icon, color: Colors.white, size: 18),
+                child: Icon(icon, color: AppColors.white, size: 18),
               ),
               const SizedBox(width: 12),
               Text(

@@ -21,7 +21,7 @@ class GetWalletDetailUseCase {
 
     final allTransactions = await _transactionRepository.getTransactions();
     final walletTransactions = allTransactions
-        .where((t) => t.walletId == walletId)
+        .where((t) => t.walletId == walletId && t.debtId == null)
         .toList();
 
     final categories = await _categoryRepository.getCategories();

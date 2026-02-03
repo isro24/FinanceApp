@@ -1,6 +1,7 @@
 import 'package:finance_app/core/services/global_event_bus.dart';
 import 'package:finance_app/domain/usecases/home/get_home_stats_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'home_event.dart';
 import 'home_state.dart';
 
@@ -27,7 +28,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     Emitter<HomeState> emit,
   ) async {
     final currentState = state;
-    bool currentShowBalance = false;
+    final prefs = await SharedPreferences.getInstance();
+    final isPrivacyModeGlobal = prefs.getBool('privacy_mode') ?? false;
+
+    bool currentShowBalance = !isPrivacyModeGlobal;
     if (currentState is HomeLoaded) {
       currentShowBalance = currentState.showBalance;
     } else {

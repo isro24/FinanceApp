@@ -8,7 +8,13 @@ class TransactionFilterModal extends StatefulWidget {
   final String currentSort;
   final String currentFilterType;
   final bool showSummary;
-  final Function(String sortOption, String filterType, bool showSummary)
+  final bool showTransfers;
+  final Function(
+    String sortOption,
+    String filterType,
+    bool showSummary,
+    bool showTransfers,
+  )
   onApply;
 
   const TransactionFilterModal({
@@ -16,6 +22,7 @@ class TransactionFilterModal extends StatefulWidget {
     required this.currentSort,
     required this.currentFilterType,
     required this.showSummary,
+    required this.showTransfers,
     required this.onApply,
   });
 
@@ -27,6 +34,7 @@ class _TransactionFilterModalState extends State<TransactionFilterModal> {
   late String _selectedSort;
   late String _selectedFilterType;
   late bool _showSummary;
+  late bool _showTransfers;
 
   @override
   void initState() {
@@ -34,10 +42,16 @@ class _TransactionFilterModalState extends State<TransactionFilterModal> {
     _selectedSort = widget.currentSort;
     _selectedFilterType = widget.currentFilterType;
     _showSummary = widget.showSummary;
+    _showTransfers = widget.showTransfers;
   }
 
   void _applyFilter() {
-    widget.onApply(_selectedSort, _selectedFilterType, _showSummary);
+    widget.onApply(
+      _selectedSort,
+      _selectedFilterType,
+      _showSummary,
+      _showTransfers,
+    );
     Navigator.pop(context);
   }
 
@@ -99,19 +113,19 @@ class _TransactionFilterModalState extends State<TransactionFilterModal> {
                 _buildTypeChip(
                   UiLabels.income,
                   TransactionType.income.value,
-                  Colors.green,
+                  AppColors.income,
                 ),
                 const SizedBox(width: 8),
                 _buildTypeChip(
                   UiLabels.expense,
                   TransactionType.expense.value,
-                  Colors.red,
+                  AppColors.expense,
                 ),
                 const SizedBox(width: 8),
                 _buildTypeChip(
                   UiLabels.transfer,
                   TransactionType.transfer.value,
-                  Colors.blue,
+                  AppColors.primary,
                 ),
               ],
             ),
@@ -134,6 +148,21 @@ class _TransactionFilterModalState extends State<TransactionFilterModal> {
             ],
           ),
 
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Tampilkan Transfer',
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+              ),
+              Switch(
+                value: _showTransfers,
+                onChanged: (val) => setState(() => _showTransfers = val),
+                activeColor: AppColors.primary,
+              ),
+            ],
+          ),
+
           const SizedBox(height: 24),
 
           PrimaryButton(text: 'Terapkan', onPressed: _applyFilter),
@@ -149,7 +178,7 @@ class _TransactionFilterModalState extends State<TransactionFilterModal> {
         ? (color ?? AppColors.primary)
         : AppColors.divider.withAlpha(50);
     final textColor = isSelected
-        ? Colors.white
+        ? AppColors.white
         : Theme.of(context).textTheme.bodyMedium?.color;
 
     return GestureDetector(

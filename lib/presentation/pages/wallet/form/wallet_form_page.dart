@@ -1,5 +1,7 @@
 import 'package:finance_app/core/theme/app_colors.dart';
+import 'package:finance_app/core/utils/currency_formatter.dart';
 import 'package:finance_app/domain/entities/wallet_entity.dart';
+import 'package:intl/intl.dart';
 import 'package:finance_app/presentation/pages/wallet/form/bloc/wallet_form_bloc.dart';
 import 'package:finance_app/presentation/pages/wallet/form/bloc/wallet_form_event.dart';
 import 'package:finance_app/presentation/pages/wallet/form/bloc/wallet_form_state.dart';
@@ -51,7 +53,7 @@ class _WalletFormPageState extends State<WalletFormPage> {
     final wallet = WalletEntity(
       id: widget.walletId ?? 0,
       name: _nameController.text,
-      balance: int.tryParse(_balanceController.text) ?? 0,
+      balance: parseCurrencyString(_balanceController.text) ?? 0,
       icon:
           _selectedIcon ??
           Icons.account_balance_wallet_rounded.codePoint.toString(),
@@ -79,7 +81,10 @@ class _WalletFormPageState extends State<WalletFormPage> {
           final wallet = state.initialWallet;
           if (wallet != null) {
             _nameController.text = wallet.name;
-            _balanceController.text = wallet.balance.toString();
+            _balanceController.text = NumberFormat(
+              '#,###',
+              'id_ID',
+            ).format(wallet.balance);
             _selectedIcon = wallet.icon;
             if (wallet.color != null) {
               _selectedColor = Color(int.parse(wallet.color!));
@@ -153,10 +158,10 @@ class _WalletFormPageState extends State<WalletFormPage> {
           decoration: BoxDecoration(
             color: Theme.of(context).brightness == Brightness.dark
                 ? AppColors.darkCard
-                : Colors.white,
+                : AppColors.white,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withAlpha(13),
+                color: AppColors.black.withAlpha(13),
                 spreadRadius: 2,
                 blurRadius: 10,
                 offset: const Offset(0, -2),

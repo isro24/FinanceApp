@@ -8,6 +8,9 @@ import 'package:finance_app/domain/usecases/backup/upload_backup_usecase.dart';
 import 'package:finance_app/domain/usecases/notification/cancel_all_reminders_usecase.dart';
 import 'package:finance_app/domain/usecases/notification/request_notification_permission_usecase.dart';
 import 'package:finance_app/domain/usecases/notification/schedule_daily_reminder_usecase.dart';
+import 'package:finance_app/domain/usecases/auth/auth_usecases.dart';
+import 'package:finance_app/domain/usecases/auth/get_app_lock_status_usecase.dart';
+import 'package:finance_app/domain/usecases/auth/set_app_lock_status_usecase.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -23,6 +26,16 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
   final RestoreBackupUseCase _restoreBackupUseCase;
   final SignInUseCase _signInUseCase;
   final GetLastBackupDateUseCase _getLastBackupDateUseCase;
+  final SetAppLockStatusUseCase _setAppLockStatusUseCase;
+  final GetAppLockStatusUseCase _getAppLockStatusUseCase;
+  final SavePinUseCase _savePinUseCase;
+  final HasPinUseCase _isPinSetUseCase;
+  final IsBiometricAvailableUseCase _isBiometricAvailableUseCase;
+  final IsBiometricEnabledUseCase _isBiometricEnabledUseCase;
+  final SetBiometricEnabledUseCase _setBiometricEnabledUseCase;
+  final AuthenticateBiometricUseCase _authenticateBiometricUseCase;
+  final GetLockMethodUseCase _getLockMethodUseCase;
+  final SetLockMethodUseCase _setLockMethodUseCase;
   Timer? _debounceTimer;
 
   SettingBloc({
@@ -34,6 +47,16 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
     required RestoreBackupUseCase restoreBackupUseCase,
     required SignInUseCase signInUseCase,
     required GetLastBackupDateUseCase getLastBackupDateUseCase,
+    required SetAppLockStatusUseCase setAppLockStatusUseCase,
+    required GetAppLockStatusUseCase getAppLockStatusUseCase,
+    required SavePinUseCase savePinUseCase,
+    required HasPinUseCase isPinSetUseCase,
+    required IsBiometricAvailableUseCase isBiometricAvailableUseCase,
+    required IsBiometricEnabledUseCase isBiometricEnabledUseCase,
+    required SetBiometricEnabledUseCase setBiometricEnabledUseCase,
+    required AuthenticateBiometricUseCase authenticateBiometricUseCase,
+    required GetLockMethodUseCase getLockMethodUseCase,
+    required SetLockMethodUseCase setLockMethodUseCase,
   }) : _requestNotificationPermissionUseCase =
            requestNotificationPermissionUseCase,
        _scheduleDailyReminderUseCase = scheduleDailyReminderUseCase,
@@ -42,6 +65,16 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
        _restoreBackupUseCase = restoreBackupUseCase,
        _signInUseCase = signInUseCase,
        _getLastBackupDateUseCase = getLastBackupDateUseCase,
+       _setAppLockStatusUseCase = setAppLockStatusUseCase,
+       _getAppLockStatusUseCase = getAppLockStatusUseCase,
+       _savePinUseCase = savePinUseCase,
+       _isPinSetUseCase = isPinSetUseCase,
+       _isBiometricAvailableUseCase = isBiometricAvailableUseCase,
+       _isBiometricEnabledUseCase = isBiometricEnabledUseCase,
+       _setBiometricEnabledUseCase = setBiometricEnabledUseCase,
+       _authenticateBiometricUseCase = authenticateBiometricUseCase,
+       _getLockMethodUseCase = getLockMethodUseCase,
+       _setLockMethodUseCase = setLockMethodUseCase,
        super(const SettingInitial()) {
     on<LoadSettings>(_onLoadSettings);
     on<ToggleTheme>(_onToggleTheme);
@@ -50,6 +83,11 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
     on<PerformBackup>(_onPerformBackup);
     on<PerformRestore>(_onPerformRestore);
     on<ToggleAutoSync>(_onToggleAutoSync);
+    on<ToggleAppLock>(_onToggleAppLock);
+    on<TogglePrivacyMode>(_onTogglePrivacyMode);
+    on<ToggleBiometric>(_onToggleBiometric);
+    on<SetPin>(_onSetPin);
+    on<ChangeLockMethod>(_onChangeLockMethod);
 
     GlobalEventBus.onDataChanged.addListener(_onDataChanged);
   }
@@ -81,8 +119,21 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
       final reminderTime = TimeOfDay(hour: hour, minute: minute);
 
       final isAutoSyncEnabled = prefs.getBool('auto_sync') ?? false;
-
       final lastBackupDate = await _getLastBackupDateUseCase.execute();
+      final isAppLockEnabled = await _getAppLockStatusUseCase.execute();
+      final isPrivacyModeEnabled = prefs.getBool('privacy_mode') ?? false;
+      final isBiometricSupported = await _isBiometricAvailableUseCase.execute();
+      final isBiometricEnabled = await _isBiometricEnabledUseCase.execute();
+      final lockMethod = await _getLockMethodUseCase.execute();
+
+      bool finalAppLockStatus = isAppLockEnabled;
+      if (isAppLockEnabled && lockMethod == 'app_pin') {
+        final hasPin = await _isPinSetUseCase.execute();
+        if (!hasPin) {
+          finalAppLockStatus = false;
+          await _setAppLockStatusUseCase.execute(false);
+        }
+      }
 
       emit(
         SettingLoaded(
@@ -91,6 +142,11 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
           reminderTime: reminderTime,
           lastBackupDate: lastBackupDate,
           isAutoSyncEnabled: isAutoSyncEnabled,
+          isAppLockEnabled: finalAppLockStatus,
+          isPrivacyModeEnabled: isPrivacyModeEnabled,
+          isBiometricSupported: isBiometricSupported,
+          isBiometricEnabled: isBiometricEnabled,
+          lockMethod: lockMethod,
         ),
       );
     } catch (e) {
@@ -105,9 +161,7 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
     final currentState = state;
     if (currentState is SettingLoaded) {
       final newMode = event.isDark ? ThemeMode.dark : ThemeMode.light;
-
       await themeNotifier.setTheme(newMode);
-
       emit(currentState.copyWith(themeMode: newMode));
     }
   }
@@ -177,7 +231,6 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
       emit(currentState.copyWith(isBackupLoading: true));
 
       final (success, errorMsg) = await _uploadBackupUseCase.execute();
-
       final lastDate = await _getLastBackupDateUseCase.execute();
 
       if (success) {
@@ -193,13 +246,14 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
         );
         emit(nextState);
       } else {
-        emit(currentState.copyWith(isBackupLoading: false));
+        final nextState = currentState.copyWith(isBackupLoading: false);
+        emit(nextState);
         emit(
           SettingError(
             errorMsg ?? 'Gagal mencadangkan. Pastikan sudah login Google.',
           ),
         );
-        emit(currentState.copyWith(isBackupLoading: false));
+        emit(nextState);
       }
     }
   }
@@ -223,6 +277,7 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
         emit(nextState);
         emit(const SettingActionSuccess('Data berhasil dipulihkan!'));
         emit(nextState);
+        add(const LoadSettings());
       } else {
         final nextState = currentState.copyWith(isBackupLoading: false);
         emit(nextState);
@@ -234,13 +289,6 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
         emit(nextState);
       }
     }
-  }
-
-  @override
-  Future<void> close() {
-    _debounceTimer?.cancel();
-    GlobalEventBus.onDataChanged.removeListener(_onDataChanged);
-    return super.close();
   }
 
   Future<void> _onToggleAutoSync(
@@ -262,6 +310,121 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
       await prefs.setBool('auto_sync', event.isEnabled);
 
       emit(currentState.copyWith(isAutoSyncEnabled: event.isEnabled));
+    }
+  }
+
+  Future<void> _onToggleAppLock(
+    ToggleAppLock event,
+    Emitter<SettingState> emit,
+  ) async {
+    final currentState = state;
+    if (currentState is SettingLoaded) {
+      if (event.isEnabled) {
+        // Strict check: Prevent enabling app lock if using app_pin and no PIN is set
+        if (currentState.lockMethod == 'app_pin') {
+          final hasPin = await _isPinSetUseCase.execute();
+          if (!hasPin) {
+            emit(const SettingError('Silakan atur PIN terlebih dahulu.'));
+            emit(currentState);
+            return;
+          }
+        }
+      }
+
+      await _setAppLockStatusUseCase.execute(event.isEnabled);
+
+      final nextState = currentState.copyWith(
+        isAppLockEnabled: event.isEnabled,
+      );
+      emit(nextState);
+      emit(
+        SettingActionSuccess(
+          event.isEnabled
+              ? 'Kunci aplikasi diaktifkan'
+              : 'Kunci aplikasi dinonaktifkan',
+        ),
+      );
+      emit(nextState);
+    }
+  }
+
+  Future<void> _onToggleBiometric(
+    ToggleBiometric event,
+    Emitter<SettingState> emit,
+  ) async {
+    final currentState = state;
+    if (currentState is SettingLoaded) {
+      if (event.isEnabled) {
+        final success = await _authenticateBiometricUseCase.execute();
+        if (!success) {
+          emit(
+            const SettingError('Otentikasi biometrik gagal atau dibatalkan.'),
+          );
+          emit(currentState);
+          return;
+        }
+      }
+
+      await _setBiometricEnabledUseCase.execute(event.isEnabled);
+      emit(currentState.copyWith(isBiometricEnabled: event.isEnabled));
+    }
+  }
+
+  Future<void> _onSetPin(SetPin event, Emitter<SettingState> emit) async {
+    final currentState = state;
+    if (currentState is SettingLoaded) {
+      await _savePinUseCase.execute(event.pin);
+      emit(const SettingActionSuccess('PIN berhasil diperbarui.'));
+      emit(currentState);
+    }
+  }
+
+  Future<void> _onChangeLockMethod(
+    ChangeLockMethod event,
+    Emitter<SettingState> emit,
+  ) async {
+    final currentState = state;
+    if (currentState is SettingLoaded) {
+      if (event.method == 'app_pin') {
+        final hasPin = await _isPinSetUseCase.execute();
+        if (!hasPin) {
+          emit(const SettingError('Silakan atur PIN terlebih dahulu.'));
+          emit(currentState);
+          return;
+        }
+      } else if (event.method == 'device' && currentState.isAppLockEnabled) {
+        // Optional: you might want to force a biometric check here to see if device can actually lock
+      }
+
+      await _setLockMethodUseCase.execute(event.method);
+      final nextState = currentState.copyWith(lockMethod: event.method);
+      emit(nextState);
+      emit(const SettingActionSuccess('Metode kunci berhasil diperbarui.'));
+      emit(nextState);
+    }
+  }
+
+  Future<void> _onTogglePrivacyMode(
+    TogglePrivacyMode event,
+    Emitter<SettingState> emit,
+  ) async {
+    final currentState = state;
+    if (currentState is SettingLoaded) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('privacy_mode', event.isEnabled);
+
+      final nextState = currentState.copyWith(
+        isPrivacyModeEnabled: event.isEnabled,
+      );
+      emit(nextState);
+      emit(
+        SettingActionSuccess(
+          event.isEnabled
+              ? 'Mode Privasi diaktifkan'
+              : 'Mode Privasi dinonaktifkan',
+        ),
+      );
+      emit(nextState);
     }
   }
 }

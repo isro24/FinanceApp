@@ -51,3 +51,43 @@ class ToggleAutoSync extends SettingEvent {
   @override
   List<Object> get props => [isEnabled];
 }
+
+class ToggleAppLock extends SettingEvent {
+  final bool isEnabled;
+  const ToggleAppLock(this.isEnabled);
+
+  @override
+  List<Object> get props => [isEnabled];
+}
+
+class TogglePrivacyMode extends SettingEvent {
+  final bool isEnabled;
+  const TogglePrivacyMode(this.isEnabled);
+
+  @override
+  List<Object> get props => [isEnabled];
+}
+
+class ToggleBiometric extends SettingEvent {
+  final bool isEnabled;
+  const ToggleBiometric(this.isEnabled);
+
+  @override
+  List<Object> get props => [isEnabled];
+}
+
+class SetPin extends SettingEvent {
+  final String pin;
+  const SetPin(this.pin);
+
+  @override
+  List<Object> get props => [pin];
+}
+
+class ChangeLockMethod extends SettingEvent {
+  final String method;
+  const ChangeLockMethod(this.method);
+
+  @override
+  List<Object> get props => [method];
+}

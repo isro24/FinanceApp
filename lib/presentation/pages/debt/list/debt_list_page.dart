@@ -7,6 +7,7 @@ import 'package:finance_app/presentation/pages/debt/list/bloc/debt_list_state.da
 import 'package:finance_app/presentation/pages/debt/list/sections/debt_list_section.dart';
 import 'package:finance_app/presentation/pages/debt/list/sections/debt_summary_section.dart';
 import 'package:finance_app/presentation/pages/debt/list/widgets/debt_filter_modal.dart';
+
 import 'package:finance_app/presentation/pages/transaction/list/sections/transaction_search_section.dart';
 import 'package:finance_app/presentation/widgets/shared/primary_app_bar.dart';
 import 'package:finance_app/presentation/widgets/shared/primary_button.dart';
@@ -44,23 +45,36 @@ class _DebtListPageState extends State<DebtListPage> {
     context.push(RoutePaths.debtAdd, extra: debt.id);
   }
 
+  void _showDetail(BuildContext context, DebtEntity debt) {
+    final title = debt.type.name == 'debt' ? 'Detail Utang' : 'Detail Piutang';
+    context
+        .push(RoutePaths.debtDetail, extra: {'id': debt.id, 'title': title})
+        .then((_) {
+          if (mounted) {
+            context.read<DebtListBloc>().add(const LoadDebts());
+          }
+        });
+  }
+
   void _showFilterModal(BuildContext context, DebtListLoaded state) {
     final bloc = context.read<DebtListBloc>();
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       builder: (context) => BlocProvider.value(
         value: bloc,
         child: DebtFilterModal(
           currentSort: state.sortOption,
           currentFilterStatus: state.filterStatus,
-          onApply: (sortOption, filterStatus) {
+          currentFilterType: state.filterType,
+          onApply: (sortOption, filterStatus, filterType) {
             bloc.add(
               LoadDebts(
                 query: _searchController.text,
                 sortOption: sortOption,
                 filterStatus: filterStatus,
+                filterType: filterType,
               ),
             );
           },
@@ -79,7 +93,7 @@ class _DebtListPageState extends State<DebtListPage> {
       bottomNavigationBar: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.darkCard : Colors.white,
+          color: isDark ? AppColors.darkCard : AppColors.white,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withAlpha(13),
@@ -131,7 +145,11 @@ class _DebtListPageState extends State<DebtListPage> {
                     totalCredit: state.totalCredit,
                   ),
                   const SizedBox(height: 24),
-                  DebtListSection(debts: state.debts, onTap: _navigateToEdit),
+                  DebtListSection(
+                    debts: state.debts,
+                    onTap: (debt) => _showDetail(context, debt),
+                    onEdit: _navigateToEdit,
+                  ),
                 ],
               ),
             );
